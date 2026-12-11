@@ -1,5 +1,9 @@
-- id: ejemplo
-  name: "Canal de ejemplo"
-  url: "https://www.youtube.com/"
-  description: "Sustituye esto por una breve descripción del canal."
-  recommended: true
+# Canales que recomiendo (sección al final de /fun/videos.html).
+# Los filtros por canal ya NO dependen de este archivo: salen del campo
+# `channel` de cada video. `name` debe escribirse igual que en videos.yml.
+#
+# Formato de cada entrada:
+# - name: "Sam Levey"
+#   url: "https://www.youtube.com/@..."
+#   description: "Por qué lo recomiendo."
+[]

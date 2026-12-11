@@ -1,0 +1,12 @@
+# Catálogo de temas para papers. Misma lógica que video_tags.yml:
+# `parent` es opcional y permite jerarquía si algún día filtras por tema.
+tags:
+  - id: discrete_choice
+    name: "Discrete Choice"
+    parent: null
+  - id: dynamic_models
+    name: "Dynamic"
+    parent: null
+  - id: identification
+    name: "Identification"
+    parent: null

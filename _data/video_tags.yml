@@ -1,62 +1,60 @@
-# parent define la jerarquía. Un video con microeconomia también
-# aparece automáticamente al filtrar por economia o aprendizaje.
-- id: aprendizaje
-  name: "Aprendizaje"
-  parent: null
-- id: economia
-  name: "Economía"
-  parent: aprendizaje
-- id: microeconomia
-  name: "Microeconomía"
-  parent: economia
-- id: macroeconomia
-  name: "Macroeconomía"
-  parent: economia
-- id: econometria
-  name: "Econometría"
-  parent: economia
-- id: teoria_economica
-  name: "Teoría económica"
-  parent: economia
-- id: matematicas
-  name: "Matemáticas"
-  parent: aprendizaje
-- id: programacion
-  name: "Programación"
-  parent: aprendizaje
-- id: filosofia
-  name: "Filosofía"
-  parent: aprendizaje
-- id: fisica
-  name: "Física"
-  parent: aprendizaje
+# Catálogo de temas para videos. `parent` define la jerarquía:
+# un video con microeconomia también aparece al filtrar por economia o aprendizaje.
+# Los `id` no se deben renombrar una vez usados (los videos los referencian).
+tags:
+  # --- Aprendizaje ---
+  - id: aprendizaje
+    name: "Aprendizaje"
+    parent: null
+  - id: economia
+    name: "Economía"
+    parent: aprendizaje
+  - id: microeconomia
+    name: "Microeconomía"
+    parent: economia
+  - id: macroeconomia
+    name: "Macroeconomía"
+    parent: economia
+  - id: econometria
+    name: "Econometría"
+    parent: economia
+  - id: teoria_economica
+    name: "Teoría económica"
+    parent: economia
+  - id: matematicas
+    name: "Matemáticas"
+    parent: aprendizaje
+  - id: programacion
+    name: "Programación"
+    parent: aprendizaje
+  - id: filosofia
+    name: "Filosofía"
+    parent: aprendizaje
+  - id: fisica
+    name: "Física"
+    parent: aprendizaje
 
-#########################
-- id: academico
-  name: "Académico"
-  parent: null
+  # --- Académico ---
+  - id: academico
+    name: "Académico"
+    parent: null
+  - id: investigacion
+    name: "Investigación"
+    parent: academico
+  - id: seminarios
+    name: "Seminarios y charlas"
+    parent: academico
 
-
-- id: investigacion
-  name: "Investigación"
-  parent: academico
-
-- id: seminarios
-  name: "Seminarios y charlas"
-  parent: academico
-
-
-##########################
-- id: entretenimiento
-  name: "Entretenimiento"
-  parent: null
-
-- id: blogs
-  name: "Blogs"
-  parent: entretenimiento
-
-
-- id: manga
-  name: "Manga"
-  parent: entretenimiento
-
+  # --- Entretenimiento ---
+  - id: entretenimiento
+    name: "Entretenimiento"
+    parent: null
+  - id: blogs
+    name: "Blogs"
+    parent: entretenimiento
+  - id: manga
+    name: "Manga"
+    parent: entretenimiento
+  - id: comedia
+    name: "Comedia"
+    parent: entretenimiento

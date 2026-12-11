@@ -1,0 +1,188 @@
+# Configuración de Sveltia CMS (https://sveltiacms.app/docs).
+# Se abre en https://rojoaldrette.github.io/admin/
+# Cada vez que guardas algo, el CMS hace un commit a main y GitHub Pages
+# reconstruye el sitio (~1 min).
+
+backend:
+  name: github
+  repo: rojoaldrette/rojoaldrette.github.io
+  branch: main
+  commit_messages:
+    create: "Agregar {{collection}}: {{slug}}"
+    update: "Actualizar {{collection}}: {{slug}}"
+    delete: "Borrar {{collection}}: {{slug}}"
+
+media_folder: assets/images
+public_folder: /assets/images
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ---------------------------------------------------------------- VIDEOS
+  - name: videos
+    label: Videos
+    icon: smart_display
+    files:
+      - name: videos
+        label: Lista de videos
+        file: _data/videos.yml
+        fields:
+          - name: videos
+            label: Videos
+            label_singular: Video
+            widget: list
+            root: true
+            summary: "{{title}} · {{channel}}"
+            fields:
+              - { name: title, label: Título, widget: string }
+              - name: url
+                label: URL de YouTube
+                widget: string
+                pattern: ['^https://(www\.)?(youtube\.com|youtu\.be)/', "Debe ser un link de YouTube"]
+              - name: channel
+                label: Canal
+                widget: string
+                hint: "Escríbelo siempre igual: así se agrupa en el filtro de canales."
+              - name: date_added
+                label: Fecha en que lo agregué
+                widget: datetime
+                format: YYYY-MM-DD
+                date_format: YYYY-MM-DD
+                time_format: false
+                default: "{{now}}"
+              - name: tags
+                label: Temas
+                widget: relation
+                collection: catalogos
+                file: video_tags
+                value_field: "{{tags.*.id}}"
+                search_fields: ["{{tags.*.name}}"]
+                display_fields: ["{{tags.*.name}}"]
+                multiple: true
+                required: false
+                hint: "Solo los más específicos: los padres se infieren solos."
+              - { name: review, label: Reseña, widget: text, required: false }
+              - { name: featured, label: "★ 10/10", widget: boolean, default: false }
+
+  # ---------------------------------------------------------------- PAPERS
+  - name: papers
+    label: Papers
+    label_singular: Paper
+    icon: article
+    folder: _papers
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{year}})"
+    sortable_fields: [date, title, year]
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: authors, label: Autores, widget: string, hint: "Ej: Hu & Xin, Vaswani et al." }
+      - { name: year, label: Año de publicación, widget: number, value_type: int }
+      - name: date
+        label: Fecha en que lo leí
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+        default: "{{now}}"
+      - { name: url_source, label: Link al paper, widget: string, required: false }
+      - name: tags
+        label: Temas
+        widget: relation
+        collection: catalogos
+        file: paper_tags
+        value_field: "{{tags.*.id}}"
+        search_fields: ["{{tags.*.name}}"]
+        display_fields: ["{{tags.*.name}}"]
+        multiple: true
+        required: false
+      - { name: rating, label: Rating (1-5), widget: number, value_type: int, min: 1, max: 5, required: false }
+      - name: summary
+        label: Resumen corto (para el listado)
+        widget: text
+        required: false
+      - name: body
+        label: Reseña
+        widget: markdown
+        default: "## Principales resultados\n\n- \n\n## Desarrollo\n\n\n## Review\n\n"
+
+  # ---------------------------------------------------------------- LIBROS
+  - name: books
+    label: Libros
+    label_singular: Libro
+    icon: menu_book
+    folder: _books
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{author}}"
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: author, label: Autor/a, widget: string }
+      - { name: year, label: Año, widget: number, value_type: int, required: false }
+      - { name: date, label: Fecha de la reseña, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, default: "{{now}}" }
+      - { name: rating, label: Estrellas (1-5), widget: number, value_type: int, min: 1, max: 5, required: false }
+      - { name: body, label: Reseña, widget: markdown }
+
+  # ---------------------------------------------------------------- PELIS
+  - name: movies
+    label: Pelis
+    label_singular: Peli
+    icon: movie
+    folder: _movies
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{director}}"
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: director, label: Director/a, widget: string }
+      - { name: year, label: Año, widget: number, value_type: int, required: false }
+      - { name: date, label: Fecha de la reseña, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, default: "{{now}}" }
+      - { name: rating, label: Estrellas (1-5), widget: number, value_type: int, min: 1, max: 5, required: false }
+      - { name: body, label: Reseña, widget: markdown }
+
+  # ---------------------------------------------------------------- CATÁLOGOS
+  - name: catalogos
+    label: Catálogos
+    icon: sell
+    files:
+      - name: video_tags
+        label: Temas de videos
+        file: _data/video_tags.yml
+        fields:
+          - name: tags
+            label: Temas
+            label_singular: Tema
+            widget: list
+            summary: "{{name}} ({{id}})"
+            fields:
+              - { name: id, label: "ID (sin espacios ni acentos; no lo cambies si ya se usa)", widget: string, pattern: ['^[a-z0-9_]+$', "Solo minúsculas, números y _"] }
+              - { name: name, label: Nombre visible, widget: string }
+              - { name: parent, label: "ID del tema padre (vacío = raíz)", widget: string, required: false }
+      - name: paper_tags
+        label: Temas de papers
+        file: _data/paper_tags.yml
+        fields:
+          - name: tags
+            label: Temas
+            label_singular: Tema
+            widget: list
+            summary: "{{name}} ({{id}})"
+            fields:
+              - { name: id, label: "ID (sin espacios ni acentos; no lo cambies si ya se usa)", widget: string, pattern: ['^[a-z0-9_]+$', "Solo minúsculas, números y _"] }
+              - { name: name, label: Nombre visible, widget: string }
+              - { name: parent, label: "ID del tema padre (vacío = raíz)", widget: string, required: false }
+      - name: channels
+        label: Canales recomendados
+        file: _data/channels.yml
+        fields:
+          - name: channels
+            label: Canales
+            label_singular: Canal
+            widget: list
+            root: true
+            fields:
+              - { name: name, label: "Nombre (igual que en los videos)", widget: string }
+              - { name: url, label: URL del canal, widget: string }
+              - { name: description, label: Por qué lo recomiendo, widget: text }

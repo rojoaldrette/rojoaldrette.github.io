@@ -4,8 +4,9 @@ authors: "Hu & Xin"
 year: 2024
 date: 2026-08-20
 url_source: "https://www.econ2.jhu.edu/people/hu/unobs_choice.pdf"
-tags: [Discrete Choice, Dynamic, Identification]
+tags: [discrete_choice, dynamic_models, identification]
 rating: 5
+summary: "Métodos de identificación y estimación no paramétrica de modelos dinámicos de elección discreta cuando las decisiones no se observan."
 ---
 
 ## Principales resultados

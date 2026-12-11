@@ -1,11 +1,7 @@
-# _config.sample.yml
-# NO reemplaces tu _config.yml con esto — es solo referencia.
-# Copia las líneas que te falten (title, description, permalink, defaults).
-
-title: "Mi sitio"
+title: "Rodrigo Aldrette"
 description: "Research & fun."
-baseurl: ""     # déjalo como lo tengas configurado (repo o dominio custom)
-url: ""
+baseurl: ""
+url: "https://rojoaldrette.github.io"
 
 markdown: kramdown
 permalink: pretty
@@ -56,6 +52,7 @@ defaults:
       layout: "movie"
       section: "fun"
 
+# Ojo: NO excluyas la carpeta admin/ (ahí vive el CMS).
 exclude:
-  - _config.sample.yml
   - README.md
+  - CLAUDE.md

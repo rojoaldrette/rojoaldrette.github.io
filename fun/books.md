@@ -4,8 +4,11 @@ title: Libros
 section: fun
 permalink: /fun/books.html
 ---
-<div class="items-list">
 {%- assign books = site.books | sort: 'date' | reverse -%}
+{%- if books.size == 0 %}
+<p>Todavía no hay libros aquí.</p>
+{%- endif %}
+<div class="items-list">
 {%- for book in books -%}
   <a class="item-card" href="{{ book.url | relative_url }}">
     <h3>{{ book.title }}</h3>

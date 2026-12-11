@@ -5,7 +5,10 @@ layout: research
   <p class="paper-meta">
     {{ page.authors }} &middot; {{ page.year }}
     {%- if page.tags %} &middot;
-      {%- for tag in page.tags %} <span class="tag">{{ tag }}</span>{%- endfor -%}
+      {%- for tag_id in page.tags %}
+        {%- assign tag = site.data.paper_tags.tags | where: 'id', tag_id | first %}
+        <span class="tag">{% if tag %}{{ tag.name }}{% else %}{{ tag_id }}{% endif %}</span>
+      {%- endfor -%}
     {%- endif %}
   </p>
   {%- if page.url_source %}

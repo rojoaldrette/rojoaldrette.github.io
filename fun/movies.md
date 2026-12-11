@@ -4,8 +4,11 @@ title: Pelis
 section: fun
 permalink: /fun/movies.html
 ---
-<div class="items-list">
 {%- assign movies = site.movies | sort: 'date' | reverse -%}
+{%- if movies.size == 0 %}
+<p>Todavía no hay pelis aquí.</p>
+{%- endif %}
+<div class="items-list">
 {%- for movie in movies -%}
   <a class="item-card" href="{{ movie.url | relative_url }}">
     <h3>{{ movie.title }}</h3>

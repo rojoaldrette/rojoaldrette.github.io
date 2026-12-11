@@ -34,34 +34,41 @@ permalink: /fun/videos.html
     </section>
   </div>
 
+  {%- assign recommended = site.data.channels -%}
+  {%- if recommended and recommended.size > 0 %}
   <section class="recommended-channels">
     <h2>Canales que recomiendo</h2>
     <div class="channel-list">
-      {% for channel in site.data.channels %}
-        {% if channel.recommended != false %}
-          <a class="channel-card" href="{{ channel.url }}" target="_blank" rel="noopener noreferrer">
-            <h3>{{ channel.name }}</h3>
-            <p>{{ channel.description }}</p>
-            <span>YouTube &rarr;</span>
-          </a>
-        {% endif %}
+      {% for channel in recommended %}
+        <a class="channel-card" href="{{ channel.url }}" target="_blank" rel="noopener noreferrer">
+          <h3>{{ channel.name }}</h3>
+          <p>{{ channel.description }}</p>
+          <span>YouTube &rarr;</span>
+        </a>
       {% endfor %}
     </div>
   </section>
+  {%- endif %}
 </div>
 
 <script>
 window.videoCatalog = {
   videos: {{ site.data.videos | jsonify }},
-  tags: {{ site.data.video_tags | jsonify }},
-  channels: {{ site.data.channels | jsonify }}
+  tags: {{ site.data.video_tags.tags | jsonify }}
 };
 
 (function () {
   const data = window.videoCatalog;
-  const videos = data.videos || [], tags = data.tags || [], channels = data.channels || [];
+  const tags = data.tags || [];
+  // Más recientes primero; a igual fecha, el que está más abajo en el YAML va primero.
+  const videos = (data.videos || [])
+    .map((v, i) => ({ v, i }))
+    .sort((a, b) => String(b.v.date_added || '').localeCompare(String(a.v.date_added || '')) || b.i - a.i)
+    .map(x => x.v);
+  // Los canales del filtro salen de los propios videos.
+  const channels = [...new Set(videos.map(v => v.channel).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
   const tagById = Object.fromEntries(tags.map(t => [t.id, t]));
-  const channelById = Object.fromEntries(channels.map(c => [c.id, c]));
   const selectedTags = new Set(), selectedChannels = new Set();
   let featuredOnly = false, search = '';
 
@@ -96,14 +103,15 @@ window.videoCatalog = {
 
   channels.forEach(channel => {
     const label = document.createElement('label'); label.className = 'video-check';
-    const input = document.createElement('input'); input.type = 'checkbox'; input.dataset.channel = channel.id;
-    input.addEventListener('change', () => { input.checked ? selectedChannels.add(channel.id) : selectedChannels.delete(channel.id); render(); });
-    const text = document.createElement('span'); text.textContent = channel.name;
+    const input = document.createElement('input'); input.type = 'checkbox'; input.dataset.channel = channel;
+    input.addEventListener('change', () => { input.checked ? selectedChannels.add(channel) : selectedChannels.delete(channel); render(); });
+    const text = document.createElement('span'); text.textContent = channel;
     label.append(input, text); channelFilters.appendChild(label);
   });
 
   function matches(v) {
-    const text = [v.title, v.review, v.channel, ...(v.tags || [])].join(' ').toLowerCase();
+    const tagNames = (v.tags || []).map(t => tagById[t] ? tagById[t].name : t);
+    const text = [v.title, v.review, v.channel, ...(v.tags || []), ...tagNames].join(' ').toLowerCase();
     if (search && !text.includes(search)) return false;
     if (featuredOnly && !v.featured) return false;
     if (selectedChannels.size && !selectedChannels.has(v.channel)) return false;
@@ -132,8 +140,9 @@ window.videoCatalog = {
   function card(v) {
     const article = document.createElement('article');
     article.className = 'video-card' + (v.featured ? ' is-featured' : '');
-    const channel = channelById[v.channel], channelName = channel ? channel.name : v.channel;
-    const tagsHtml = (v.tags || []).map(id => tagById[id] ? '<span class="tag">' + esc(tagById[id].name) + '</span>' : '').join('');
+    const channelName = v.channel || '';
+    // Un tag que no está en el catálogo se muestra con su id en vez de desaparecer.
+    const tagsHtml = (v.tags || []).map(id => '<span class="tag">' + esc(tagById[id] ? tagById[id].name : id) + '</span>').join('');
     const videoId = youtubeId(v.url);
     const thumbnail = videoId ? `https://img.youtube.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg` : '';
 

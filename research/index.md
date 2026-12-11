@@ -4,7 +4,7 @@ title: Research
 section: research
 permalink: /research/
 ---
-Notas sobre en qué estoy trabajando o pensando actualmente. Reemplaza este párrafo con tu intro real.
+Notas sobre en qué estoy trabajando o pensando actualmente.
 
 - [Papers]({{ '/research/papers.html' | relative_url }}) — lecturas con reseña y metadata.
 
