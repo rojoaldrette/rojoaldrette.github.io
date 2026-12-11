@@ -3,6 +3,7 @@ layout: fun
 title: Videos
 section: fun
 permalink: /fun/videos.html
+wide: true
 ---
 
 <div class="videos-page" id="videos-app">
