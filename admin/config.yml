@@ -2,6 +2,10 @@
 # Se abre en https://rojoaldrette.github.io/admin/
 # Cada vez que guardas algo, el CMS hace un commit a main y GitHub Pages
 # reconstruye el sitio (~1 min).
+#
+# TEMAS: son texto libre separado por comas. Puedes escribir el id o el nombre
+# ("econometria" o "Econometría"). Si el tema no existe, se crea solo en el sitio
+# como tema raíz; para meterlo en la jerarquía, agrégalo en Catálogos con su padre.
 
 backend:
   name: github
@@ -20,7 +24,7 @@ slug:
   clean_accents: true
 
 collections:
-  # ---------------------------------------------------------------- VIDEOS
+  # ================================================================ FUN
   - name: videos
     label: Videos
     icon: smart_display
@@ -40,7 +44,7 @@ collections:
               - name: url
                 label: URL de YouTube
                 widget: string
-                pattern: ['^https://(www\.)?(youtube\.com|youtu\.be)/', "Debe ser un link de YouTube"]
+                pattern: ['^https://(www\.|m\.)?(youtube\.com|youtu\.be)/', "Debe ser un link de YouTube"]
               - name: channel
                 label: Canal
                 widget: string
@@ -54,22 +58,144 @@ collections:
                 default: "{{now}}"
               - name: tags
                 label: Temas
-                widget: relation
-                collection: catalogos
-                file: video_tags
-                value_field: "{{tags.*.id}}"
-                search_fields: ["{{tags.*.name}}"]
-                display_fields: ["{{tags.*.name}}"]
-                multiple: true
+                widget: list
                 required: false
-                hint: "Solo los más específicos: los padres se infieren solos."
+                hint: "Separados por coma. Ej: econometria, Matemáticas, Comedia. Si no existe, se crea. Pon solo los más específicos."
+              - name: score
+                label: Calificación (0-10)
+                widget: number
+                value_type: float
+                min: 0
+                max: 10
+                step: 0.5
+                required: false
+                hint: "10 = aparece en el filtro ★ 10/10."
               - { name: review, label: Reseña, widget: text, required: false }
-              - { name: featured, label: "★ 10/10", widget: boolean, default: false }
 
-  # ---------------------------------------------------------------- PAPERS
+  - name: books
+    label: Libros
+    label_singular: Libro
+    icon: menu_book
+    folder: _books
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{author}}"
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: author, label: Autor/a, widget: string }
+      - { name: year, label: Año, widget: number, value_type: int, required: false }
+      - { name: date, label: Fecha de la reseña, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, default: "{{now}}" }
+      - { name: rating, label: Estrellas (1-5), widget: number, value_type: int, min: 1, max: 5, required: false }
+      - { name: body, label: Reseña, widget: markdown }
+
+  - name: movies
+    label: Pelis
+    label_singular: Peli
+    icon: movie
+    folder: _movies
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{director}}"
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: director, label: Director/a, widget: string }
+      - { name: year, label: Año, widget: number, value_type: int, required: false }
+      - { name: date, label: Fecha de la reseña, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, default: "{{now}}" }
+      - { name: rating, label: Estrellas (1-5), widget: number, value_type: int, min: 1, max: 5, required: false }
+      - { name: body, label: Reseña, widget: markdown }
+
+  # ================================================================ RESEARCH
+  - name: perfil
+    label: Mi información
+    icon: person
+    files:
+      - name: profile
+        label: Perfil (research)
+        file: _data/profile.yml
+        fields:
+          - { name: headline, label: "Línea corta bajo el título (ej. Economista · Econometría aplicada)", widget: string, required: false }
+          - { name: bio, label: Sobre mí, widget: markdown, required: false }
+          - name: cv
+            label: CV (PDF)
+            widget: file
+            required: false
+            media_folder: /assets/files
+            public_folder: /assets/files
+          - { name: github, label: GitHub (URL), widget: string, required: false }
+          - { name: email, label: "Correo (opcional, será público)", widget: string, required: false }
+          - name: links
+            label: Otros enlaces
+            label_singular: Enlace
+            widget: list
+            required: false
+            summary: "{{label}}"
+            fields:
+              - { name: label, label: Texto del botón, widget: string, hint: "Ej: Google Scholar, LinkedIn" }
+              - { name: url, label: URL, widget: string }
+
+  - name: projects
+    label: Proyectos
+    label_singular: Proyecto
+    icon: science
+    folder: _projects
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{status}}"
+    fields:
+      - { name: title, label: Nombre del proyecto, widget: string }
+      - name: status
+        label: Estado
+        widget: select
+        default: en_curso
+        options:
+          - { label: "En curso", value: en_curso }
+          - { label: "Idea", value: idea }
+          - { label: "Pausado", value: pausado }
+          - { label: "Terminado", value: terminado }
+      - { name: started, label: Fecha de inicio, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, default: "{{now}}" }
+      - { name: summary, label: "Resumen (una o dos frases: pregunta de investigación)", widget: text }
+      - name: tags
+        label: Temas
+        widget: list
+        required: false
+        hint: "Separados por coma; comparten catálogo con los artículos. Si no existe, se crea."
+      - name: papers
+        label: Artículos relacionados
+        widget: relation
+        collection: papers
+        search_fields: ["{{title}}", "{{authors}}"]
+        display_fields: ["{{title}}"]
+        multiple: true
+        required: false
+      - name: links
+        label: Enlaces (repo, datos, borrador...)
+        label_singular: Enlace
+        widget: list
+        required: false
+        summary: "{{label}}"
+        fields:
+          - { name: label, label: Texto, widget: string }
+          - { name: url, label: URL, widget: string }
+      - name: log
+        label: Bitácora
+        label_singular: Nota
+        widget: list
+        required: false
+        add_to_top: true
+        summary: "{{date}} · {{title}}"
+        hint: "Lo que vas encontrando: avances, ideas, resultados, dudas. Se muestra del más reciente al más viejo."
+        fields:
+          - { name: date, label: Fecha, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, default: "{{now}}" }
+          - { name: title, label: Título corto, widget: string, required: false }
+          - { name: note, label: Nota, widget: markdown }
+      - name: body
+        label: "Contexto (motivación, plan, notas generales)"
+        widget: markdown
+        required: false
+
   - name: papers
-    label: Papers
-    label_singular: Paper
+    label: Artículos
+    label_singular: Artículo
     icon: article
     folder: _papers
     create: true
@@ -90,14 +216,9 @@ collections:
       - { name: url_source, label: Link al paper, widget: string, required: false }
       - name: tags
         label: Temas
-        widget: relation
-        collection: catalogos
-        file: paper_tags
-        value_field: "{{tags.*.id}}"
-        search_fields: ["{{tags.*.name}}"]
-        display_fields: ["{{tags.*.name}}"]
-        multiple: true
+        widget: list
         required: false
+        hint: "Separados por coma. Ej: identification, Dynamic. Si no existe, se crea."
       - { name: rating, label: Rating (1-5), widget: number, value_type: int, min: 1, max: 5, required: false }
       - name: summary
         label: Resumen corto (para el listado)
@@ -108,41 +229,7 @@ collections:
         widget: markdown
         default: "## Principales resultados\n\n- \n\n## Desarrollo\n\n\n## Review\n\n"
 
-  # ---------------------------------------------------------------- LIBROS
-  - name: books
-    label: Libros
-    label_singular: Libro
-    icon: menu_book
-    folder: _books
-    create: true
-    slug: "{{slug}}"
-    summary: "{{title}} · {{author}}"
-    fields:
-      - { name: title, label: Título, widget: string }
-      - { name: author, label: Autor/a, widget: string }
-      - { name: year, label: Año, widget: number, value_type: int, required: false }
-      - { name: date, label: Fecha de la reseña, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, default: "{{now}}" }
-      - { name: rating, label: Estrellas (1-5), widget: number, value_type: int, min: 1, max: 5, required: false }
-      - { name: body, label: Reseña, widget: markdown }
-
-  # ---------------------------------------------------------------- PELIS
-  - name: movies
-    label: Pelis
-    label_singular: Peli
-    icon: movie
-    folder: _movies
-    create: true
-    slug: "{{slug}}"
-    summary: "{{title}} · {{director}}"
-    fields:
-      - { name: title, label: Título, widget: string }
-      - { name: director, label: Director/a, widget: string }
-      - { name: year, label: Año, widget: number, value_type: int, required: false }
-      - { name: date, label: Fecha de la reseña, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, default: "{{now}}" }
-      - { name: rating, label: Estrellas (1-5), widget: number, value_type: int, min: 1, max: 5, required: false }
-      - { name: body, label: Reseña, widget: markdown }
-
-  # ---------------------------------------------------------------- CATÁLOGOS
+  # ================================================================ CATÁLOGOS
   - name: catalogos
     label: Catálogos
     icon: sell
@@ -156,13 +243,14 @@ collections:
             label_singular: Tema
             widget: list
             summary: "{{name}} ({{id}})"
+            hint: "Solo hace falta para darle nombre bonito o un tema padre a un tema."
             fields:
               - { name: id, label: "ID (sin espacios ni acentos; no lo cambies si ya se usa)", widget: string, pattern: ['^[a-z0-9_]+$', "Solo minúsculas, números y _"] }
               - { name: name, label: Nombre visible, widget: string }
               - { name: parent, label: "ID del tema padre (vacío = raíz)", widget: string, required: false }
-      - name: paper_tags
-        label: Temas de papers
-        file: _data/paper_tags.yml
+      - name: research_tags
+        label: Temas de research (artículos y proyectos)
+        file: _data/research_tags.yml
         fields:
           - name: tags
             label: Temas

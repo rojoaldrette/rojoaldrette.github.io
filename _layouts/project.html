@@ -1,0 +1,67 @@
+---
+layout: research
+---
+{%- assign status = site.data.project_status | where: 'id', page.status | first -%}
+<article class="entry-full project">
+  <p class="paper-meta">
+    {%- if status %}<span class="status status-{{ page.status }}">{{ status.name }}</span>{% endif %}
+    {%- if page.started %} &middot; desde {{ page.started | date: '%m/%Y' }}{% endif %}
+    {%- if page.tags %} &middot;
+      {%- for t in page.tags %} {% include tag.html tag=t catalog=site.data.research_tags.tags %}{%- endfor -%}
+    {%- endif %}
+  </p>
+
+  {%- if page.summary %}
+  <p class="project-summary">{{ page.summary }}</p>
+  {%- endif %}
+
+  {%- if page.links and page.links.size > 0 %}
+  <p class="profile-links">
+    {%- for link in page.links %}
+    <a class="btn" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+    {%- endfor %}
+  </p>
+  {%- endif %}
+
+  {%- assign body = content | strip %}
+  {%- if body != '' %}
+  <section class="project-section">
+    <h2>Contexto</h2>
+    <div class="entry-body">{{ content }}</div>
+  </section>
+  {%- endif %}
+
+  {%- if page.papers and page.papers.size > 0 %}
+  <section class="project-section">
+    <h2>Artículos relacionados</h2>
+    <ul class="project-papers">
+      {%- for slug in page.papers %}
+        {%- assign paper = site.papers | where: 'slug', slug | first %}
+        {%- if paper %}
+      <li><a href="{{ paper.url | relative_url }}">{{ paper.title }}</a> <span class="muted">— {{ paper.authors }}, {{ paper.year }}</span></li>
+        {%- endif %}
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  {%- if page.log and page.log.size > 0 %}
+  <section class="project-section">
+    <h2>Bitácora</h2>
+    <ol class="log">
+      {%- assign entries = page.log | sort: 'date' | reverse %}
+      {%- for entry in entries %}
+      <li class="log-entry">
+        <time class="log-date">{{ entry.date | date: '%d/%m/%Y' }}</time>
+        <div class="log-body">
+          {%- if entry.title %}<h3>{{ entry.title }}</h3>{% endif %}
+          <div class="entry-body">{{ entry.note | markdownify }}</div>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endif %}
+
+  <p class="back-link"><a href="{{ '/research/projects/' | relative_url }}">&larr; todos los proyectos</a></p>
+</article>

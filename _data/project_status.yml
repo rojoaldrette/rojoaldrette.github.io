@@ -1,0 +1,9 @@
+# Estados de un proyecto, en el orden en que aparecen en /research/projects/.
+- id: en_curso
+  name: "En curso"
+- id: idea
+  name: "Idea"
+- id: pausado
+  name: "Pausado"
+- id: terminado
+  name: "Terminado"

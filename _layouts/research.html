@@ -1,21 +1,25 @@
 ---
 layout: default
 ---
+{%- assign wide = '' -%}
+{%- if page.wide %}{% assign wide = ' wrap-wide' %}{% endif -%}
 <header class="research-header">
-  <div class="wrap">
+  <div class="wrap{{ wide }}">
     <a class="back-home" href="{{ '/' | relative_url }}">&larr; inicio</a>
     <nav class="research-nav">
       <a href="{{ '/research/' | relative_url }}">Research</a>
-      <a href="{{ '/research/papers.html' | relative_url }}">Papers</a>
+      <a href="{{ '/research/about/' | relative_url }}">Mi información</a>
+      <a href="{{ '/research/projects/' | relative_url }}">Proyectos</a>
+      <a href="{{ '/research/papers.html' | relative_url }}">Artículos</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap research-main">
+<main class="wrap research-main{{ wide }}">
   <h1>{{ page.title }}</h1>
   {{ content }}
 </main>
 
-<footer class="wrap research-footer">
+<footer class="wrap research-footer{{ wide }}">
   <p>{{ site.title }} — research</p>
 </footer>

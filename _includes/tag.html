@@ -1,0 +1,13 @@
+{%- comment -%}
+  Muestra un tema como <span class="tag">. Los temas son texto libre: se normalizan
+  (minúsculas, sin acentos, "_") y se buscan en el catálogo por id o por nombre.
+  Uso: {% include tag.html tag=tema catalog=site.data.research_tags.tags %}
+{%- endcomment -%}
+{%- assign _key = include.tag | slugify: 'latin' | replace: '-', '_' -%}
+{%- assign _label = include.tag -%}
+{%- for _t in include.catalog -%}
+  {%- assign _ik = _t.id | slugify: 'latin' | replace: '-', '_' -%}
+  {%- assign _nk = _t.name | slugify: 'latin' | replace: '-', '_' -%}
+  {%- if _ik == _key or _nk == _key -%}{%- assign _label = _t.name -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+<span class="tag">{{ _label }}</span>

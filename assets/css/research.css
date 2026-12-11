@@ -33,8 +33,8 @@ body.section-research .back-home {
   color: var(--muted);
 }
 
+body.section-research .research-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
 body.section-research .research-nav a {
-  margin-left: 1.5rem;
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--accent);
@@ -98,4 +98,123 @@ body.section-research .paper-rating {
   font-size: 0.8rem;
   color: var(--muted);
   margin: 0;
+}
+
+/* --- comunes --- */
+body.section-research .muted { color: var(--muted); }
+body.section-research .research-intro { color: var(--muted); font-size: 1.05rem; margin: 0 0 2rem; max-width: 680px; }
+body.section-research .btn {
+  display: inline-block;
+  font-family: system-ui, sans-serif; font-size: .85rem; font-weight: 600;
+  padding: .45rem 1rem; border-radius: 999px;
+  border: 1px solid var(--accent); color: var(--accent); background: transparent;
+  transition: background .15s ease, color .15s ease;
+}
+body.section-research .btn:hover,
+body.section-research .btn-primary { background: var(--accent); color: var(--bg); }
+body.section-research .btn-primary:hover { opacity: .88; }
+
+/* --- portada de research: 3 opciones --- */
+body.section-research .research-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 1.25rem;
+}
+body.section-research .research-card {
+  display: flex; flex-direction: column; gap: .4rem;
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 1.5rem 1.4rem 1.3rem;
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+body.section-research .research-card:hover {
+  border-color: var(--accent); box-shadow: 0 8px 22px rgba(15, 27, 45, .10); transform: translateY(-2px);
+}
+body.section-research .research-card-num { font-family: system-ui, sans-serif; font-size: .75rem; letter-spacing: .12em; color: var(--muted); }
+body.section-research .research-card h2 { margin: 0; font-size: 1.25rem; color: var(--accent); }
+body.section-research .research-card p { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
+body.section-research .research-card-go { font-family: system-ui, sans-serif; font-size: .82rem; font-weight: 600; color: var(--accent); margin-top: .6rem; }
+
+/* --- Mi información --- */
+body.section-research .profile-headline { font-size: 1.15rem; color: var(--muted); margin: 0 0 1rem; }
+body.section-research .profile-links { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.5rem; }
+body.section-research .profile-bio { max-width: 680px; }
+
+/* --- tarjetas tipo pill (proyectos y artículos) --- */
+body.section-research .pill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 1rem;
+}
+body.section-research .pill-card {
+  display: flex; flex-direction: column; gap: .35rem;
+  background: #fff; border: 1px solid var(--border); border-radius: 18px;
+  padding: 1.1rem 1.3rem; min-width: 0; overflow-wrap: anywhere;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+body.section-research .pill-card:hover { border-color: var(--accent); box-shadow: 0 6px 18px rgba(15, 27, 45, .08); }
+body.section-research .pill-card h3 { margin: 0; font-size: 1.08rem; line-height: 1.3; color: var(--accent); }
+body.section-research .pill-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
+body.section-research .pill-card-meta { font-family: system-ui, sans-serif; font-size: .78rem; color: var(--muted); margin: 0; }
+body.section-research .pill-card-tags { margin: 0; line-height: 1.9; }
+body.section-research .pill-card-text { margin: .2rem 0 0; font-size: .95rem; flex: 1; }
+body.section-research .pill-card .read-more { font-family: system-ui, sans-serif; font-size: .8rem; font-weight: 600; color: var(--accent); margin-top: .4rem; }
+
+/* --- estados de proyecto --- */
+body.section-research .status {
+  flex: none; font-family: system-ui, sans-serif; font-size: .7rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .05em;
+  padding: .15rem .6rem; border-radius: 999px; background: #eae6d9; color: var(--accent);
+}
+body.section-research .status-en_curso { background: #dcefe3; color: #1d5b36; }
+body.section-research .status-idea { background: #e3e8f5; color: #2a3f73; }
+body.section-research .status-pausado { background: #f6ead2; color: #7a5410; }
+body.section-research .status-terminado { background: #e6e4df; color: #4a4a44; }
+
+/* --- proyectos --- */
+body.section-research .project-group { margin-bottom: 2.5rem; }
+body.section-research .project-group-title {
+  font-family: system-ui, sans-serif; font-size: .8rem; text-transform: uppercase;
+  letter-spacing: .1em; color: var(--muted); margin: 0 0 .8rem;
+}
+body.section-research .project-summary { font-size: 1.12rem; margin: 1rem 0 1.2rem; }
+body.section-research .project-section { margin-top: 2.2rem; }
+body.section-research .project-section > h2 {
+  font-size: 1.15rem; margin: 0 0 1rem; padding-bottom: .3rem; border-bottom: 1px solid var(--border);
+}
+body.section-research .project-papers { padding-left: 1.2rem; margin: 0; }
+body.section-research .project-papers li { margin-bottom: .4rem; }
+body.section-research .project-papers a { color: var(--accent); font-weight: 600; }
+
+/* bitácora: línea de tiempo */
+body.section-research .log { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--border); }
+body.section-research .log-entry { position: relative; padding: 0 0 1.6rem 1.4rem; }
+body.section-research .log-entry::before {
+  content: ""; position: absolute; left: -7px; top: .45rem;
+  width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent);
+}
+body.section-research .log-date { font-family: system-ui, sans-serif; font-size: .78rem; color: var(--muted); }
+body.section-research .log-body h3 { margin: .1rem 0 .3rem; font-size: 1.05rem; }
+body.section-research .log-body .entry-body { margin-top: .3rem; }
+
+/* --- catálogo de artículos (el layout de paneles está en main.css) --- */
+body.section-research .filter-group h3 { font-family: system-ui, sans-serif; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+body.section-research .tag-check { font-family: system-ui, sans-serif; font-size: .85rem; }
+body.section-research .tag-check input { accent-color: var(--accent); }
+body.section-research .filter-clear,
+body.section-research .catalog-toolbar select,
+body.section-research .catalog-filters > summary {
+  font-family: system-ui, sans-serif; font-size: .85rem;
+  border: 1px solid var(--border); background: #fff; color: var(--fg);
+  border-radius: 999px; padding: .4rem .9rem; cursor: pointer;
+}
+body.section-research .filter-clear:hover { border-color: var(--accent); }
+body.section-research .catalog-toolbar input[type="search"] {
+  font: inherit; font-size: .95rem; border: 1px solid var(--border); background: #fff;
+  border-radius: 999px; padding: .55rem 1.1rem;
+}
+body.section-research .catalog-toolbar input[type="search"]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+@media (max-width: 760px) {
+  body.section-research .research-main { padding: 2rem 1rem 3rem; }
+  body.section-research h1 { font-size: 1.7rem; }
 }

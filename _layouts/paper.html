@@ -5,14 +5,11 @@ layout: research
   <p class="paper-meta">
     {{ page.authors }} &middot; {{ page.year }}
     {%- if page.tags %} &middot;
-      {%- for tag_id in page.tags %}
-        {%- assign tag = site.data.paper_tags.tags | where: 'id', tag_id | first %}
-        <span class="tag">{% if tag %}{{ tag.name }}{% else %}{{ tag_id }}{% endif %}</span>
-      {%- endfor -%}
+      {%- for t in page.tags %} {% include tag.html tag=t catalog=site.data.research_tags.tags %}{%- endfor -%}
     {%- endif %}
   </p>
   {%- if page.url_source %}
-  <p><a href="{{ page.url_source }}" target="_blank" rel="noopener">enlace al paper &rarr;</a></p>
+  <p><a href="{{ page.url_source }}" target="_blank" rel="noopener">leer el artículo &rarr;</a></p>
   {%- endif %}
   {%- if page.rating %}<p class="paper-rating">Rating: {{ page.rating }}/5</p>{%- endif %}
 
@@ -20,5 +17,5 @@ layout: research
     {{ content }}
   </div>
 
-  <p class="back-link"><a href="{{ '/research/papers.html' | relative_url }}">&larr; todos los papers</a></p>
+  <p class="back-link"><a href="{{ '/research/papers.html' | relative_url }}">&larr; todos los artículos</a></p>
 </article>

@@ -98,3 +98,52 @@ img { max-width: 100%; display: block; }
 }
 
 .back-link { margin-top: 2.5rem; font-size: 0.9rem; }
+
+/* Páginas con `wide: true`: contenedor más ancho que el normal de 860px. */
+.wrap.wrap-wide { max-width: 1400px; }
+
+/* ---------- Catálogo con filtros (videos y artículos) ----------
+   En escritorio: dos paneles con scroll propio (filtros | resultados)
+   que juntos ocupan el alto de la ventana. En móvil: todo en una columna
+   y los filtros dentro de un desplegable. El color lo pone cada sección. */
+.catalog-intro { margin: 0 0 1.5rem; }
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 2rem;
+}
+.catalog-sidebar, .catalog-results { min-width: 0; }
+.catalog-filters > summary { cursor: pointer; margin-bottom: 1rem; list-style: none; }
+.catalog-filters > summary::-webkit-details-marker { display: none; }
+.catalog-filters > summary::before { content: "▸ "; }
+.catalog-filters[open] > summary::before { content: "▾ "; }
+.filter-group { margin-bottom: 1.4rem; }
+.filter-group h3 { margin: 0 0 .5rem; }
+.tag-node { margin-left: calc(var(--tag-depth, 0) * .9rem); }
+.tag-check { display: flex; align-items: center; gap: .45rem; margin: .18rem 0; cursor: pointer; font-size: .9rem; }
+.tag-check .tag-count { margin-left: auto; font-size: .75rem; opacity: .55; }
+.catalog-toolbar {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem;
+  padding-bottom: 1rem;
+  background: var(--bg, #fff);
+}
+.catalog-toolbar input[type="search"] { flex: 1 1 220px; min-width: 0; }
+.catalog-count { white-space: nowrap; color: var(--muted, #666); font-size: .9rem; }
+.catalog-empty { padding: 2rem; text-align: center; color: var(--muted, #666); }
+
+@media (min-width: 761px) {
+  .catalog-layout { height: calc(100vh - 2rem); min-height: 480px; }
+  .catalog-sidebar, .catalog-results {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding: 0 .6rem .8rem 0;   /* aire para sombras de las tarjetas */
+  }
+  .catalog-filters > summary { display: none; }
+}
+@media (max-width: 760px) {
+  .catalog-layout { grid-template-columns: 1fr; gap: .5rem; }
+}
+
+/* Que el atributo hidden gane aunque una clase ponga display. */
+[hidden] { display: none !important; }

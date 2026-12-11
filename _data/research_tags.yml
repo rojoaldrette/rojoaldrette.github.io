@@ -1,5 +1,5 @@
-# Catálogo de temas para papers. Misma lógica que video_tags.yml:
-# `parent` es opcional y permite jerarquía si algún día filtras por tema.
+# Catálogo de temas de research (artículos y proyectos). Misma lógica que video_tags.yml:
+# las entradas escriben temas en texto libre; aquí solo se les da nombre bonito y jerarquía (parent).
 tags:
   - id: discrete_choice
     name: "Discrete Choice"

@@ -18,6 +18,9 @@ collections:
   movies:
     output: true
     permalink: /fun/movies/:path/
+  projects:
+    output: true
+    permalink: /research/projects/:path/
 
 # Defaults: así cada página hereda el layout/section correcto
 # sin que tengas que poner "layout" y "section" a mano cada vez,
@@ -38,6 +41,12 @@ defaults:
       type: "papers"
     values:
       layout: "paper"
+      section: "research"
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "project"
       section: "research"
   - scope:
       path: ""
