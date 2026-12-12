@@ -1,124 +1,114 @@
-# Cada video: tags = temas en texto libre (id o nombre). score = calificación 0-10 (opcional).
-- title: "Inicios Y Finales que debemos vivir"
-  url: "https://www.youtube.com/watch?v=_T_JOK_i1Ic"
-  channel: "Compadre Tlacuache"
+- title: Inicios Y Finales que debemos vivir
+  url: https://www.youtube.com/watch?v=_T_JOK_i1Ic
+  channel: Compadre Tlacuache
   date_added: 2026-08-26
   tags:
     - blogs
-  review: >
-    Maldito tlacuache siempre haciendome llorar.
   score: 10
-
-- title: "How I Crossed The Entire Earth With $0"
-  url: "https://www.youtube.com/watch?v=qkLkdc32KGs"
-  channel: "Niko Omilana"
+  review: Maldito tlacuache siempre haciendome llorar.
+- title: How I Crossed The Entire Earth With $0
+  url: https://www.youtube.com/watch?v=qkLkdc32KGs
+  channel: Niko Omilana
   date_added: 2026-08-26
   tags:
     - blogs
-  review: >
-    No soy super fan de Niko, lo siento demasiado europeo. Pero este video lo vi después de hacer Hitchhike yo mismo y genuinamente me sorprendió lo que se puede lograr hacer de pura bondad de la gente. Arriba el indomable espíritu humano.
   score: 10
-
-- title: "Causal Inference - A Painless Introduction (#SoME5)"
-  url: "https://www.youtube.com/watch?v=3sp08Zmry6g"
-  channel: "Sam Levey"
+  review: No soy super fan de Niko, lo siento demasiado europeo. Pero este video lo vi después de hacer Hitchhike yo mismo y genuinamente me sorprendió lo que se puede lograr hacer de pura bondad de la gente. Arriba el indomable espíritu humano.
+- title: Causal Inference - A Painless Introduction (#SoME5)
+  url: https://www.youtube.com/watch?v=3sp08Zmry6g
+  channel: Sam Levey
   date_added: 2026-08-26
   tags:
     - econometria
-  review: "Explicación clara de la inferencia causal. Este canal es una joya para conceptos de estadística y econometría."
-
-- title: "I tracked down the thief who stole $200,000 of LEGO"
-  url: "https://www.youtube.com/watch?v=wscQpkcwgNU"
-  channel: "Reckless Ben"
+  score: 9
+  review: Explicación clara de la inferencia causal. Este canal es una joya para conceptos de estadística y econometría.
+- title: I tracked down the thief who stole $200,000 of LEGO
+  url: https://www.youtube.com/watch?v=wscQpkcwgNU
+  channel: Reckless Ben
   date_added: 2026-08-23
   tags:
     - entretenimiento
-  review: "De los mejores trabajos de Ben, probablemente el mejor. Este we es como si robin hood tuviera tdah y su arco fuera el sistema legal estadounidense."
   score: 10
-
-- title: "Can Sine be Factored?"
-  url: "https://www.youtube.com/watch?v=nw6W_fMf008"
-  channel: "DFulks Math"
+  review: De los mejores trabajos de Ben, probablemente el mejor. Este we es como si robin hood tuviera tdah y su arco fuera el sistema legal estadounidense.
+- title: Can Sine be Factored?
+  url: https://www.youtube.com/watch?v=nw6W_fMf008
+  channel: DFulks Math
   date_added: 2026-08-26
   tags:
     - entretenimiento
     - matematicas
-  review: "Una travesía en cómo Euler pensaba acerca de problemas matemáticos. Baja producción, pero explicación clara y entretenida."
-
-- title: "Proof of Fermat Last Theorem FROM SCRATCH"
-  url: "https://www.youtube.com/watch?v=9f-hGSh8lF0"
-  channel: "쉽게 풀어보는 수학이론"
+  score: null
+  review: Una travesía en cómo Euler pensaba acerca de problemas matemáticos. Baja producción, pero explicación clara y entretenida.
+- title: Proof of Fermat Last Theorem FROM SCRATCH
+  url: https://www.youtube.com/watch?v=9f-hGSh8lF0
+  channel: 쉽게 풀어보는 수학이론
   date_added: 2026-08-26
   tags:
     - matematicas
-  review: "9 horas de matemáticas aajajaj. Explica el contenido de varios semestres de forma muy clara y con el objetivo de enter el último teorema de Fermat. No es para cualquiera, pero si te interesa aprender matemáticas más complicadas, adelante."
   score: 10
-
-- title: "¿Escribir con claridad es traicionar el pensamiento? Del Hermetismo al autismo."
-  url: "https://www.youtube.com/watch?v=786DiOpWZG4"
-  channel: "Temas que a nadie Importan"
+  review: 9 horas de matemáticas aajajaj. Explica el contenido de varios semestres de forma muy clara y con el objetivo de enter el último teorema de Fermat. No es para cualquiera, pero si te interesa aprender matemáticas más complicadas, adelante.
+- title: ¿Escribir con claridad es traicionar el pensamiento? Del Hermetismo al autismo.
+  url: https://www.youtube.com/watch?v=786DiOpWZG4
+  channel: Temas que a nadie Importan
   date_added: 2026-08-26
   tags:
     - entretenimiento
     - filosofia
-  review: "Si tuviera un top de canales infravalorados, este sería el top 1. Guión impecable, humor, bibliografía completa con propósito, claridad en la explicación y una tesis interesante en cada video. Hazte el favor de ver un video de él, recomiendo este."
   score: 10
-
-- title: "What is Jacobian? | The right way of thinking derivatives and integrals"
-  url: "https://www.youtube.com/watch?v=wCZ1VEmVjVo"
-  channel: "Mathemaniac"
+  review: Si tuviera un top de canales infravalorados, este sería el top 1. Guión impecable, humor, bibliografía completa con propósito, claridad en la explicación y una tesis interesante en cada video. Hazte el favor de ver un video de él, recomiendo este.
+- title: What is Jacobian? | The right way of thinking derivatives and integrals
+  url: https://www.youtube.com/watch?v=wCZ1VEmVjVo
+  channel: Mathemaniac
   date_added: 2026-08-26
   tags:
     - entretenimiento
     - matematicas
-  review: "ESTO ES MATEMÁTICAS CARAJO. Intuición cabrona de lo que es un Jacobiano y el cálculo matricial por extensión."
-
-- title: "Telling the Same Joke Over and Over and Over and Over"
-  url: "https://www.youtube.com/watch?v=DPIoje1nfCQ"
-  channel: "Aaron Westberry"
+  score: null
+  review: ESTO ES MATEMÁTICAS CARAJO. Intuición cabrona de lo que es un Jacobiano y el cálculo matricial por extensión.
+- title: Telling the Same Joke Over and Over and Over and Over
+  url: https://www.youtube.com/watch?v=DPIoje1nfCQ
+  channel: Aaron Westberry
   date_added: 2026-08-26
   tags:
     - entretenimiento
     - comedia
-  review: "M dio risa"
-
-- title: "I finally understood why matter curves spacetime! (My mind is blown)"
-  url: "https://www.youtube.com/watch?v=qKZvAwcXceE"
-  channel: "FloatHeadPhysics"
+  score: null
+  review: M dio risa
+- title: I finally understood why matter curves spacetime! (My mind is blown)
+  url: https://www.youtube.com/watch?v=qKZvAwcXceE
+  channel: FloatHeadPhysics
   date_added: 2026-08-26
   tags:
     - entretenimiento
     - matematicas
     - fisica
-  review: "La mejor explicación sencilla y rápida de porqué Einstein estaba tan cabron. Explica claramente el cambio de paradigma que trajeron las ideas de Einstein."
-
-- title: "The Incel to Trans Pipeline and Inside Mari"
-  url: "https://www.youtube.com/watch?v=IAA1XtDOuH8"
-  channel: "ceicocat"
+  score: null
+  review: La mejor explicación sencilla y rápida de porqué Einstein estaba tan cabron. Explica claramente el cambio de paradigma que trajeron las ideas de Einstein.
+- title: The Incel to Trans Pipeline and Inside Mari
+  url: https://www.youtube.com/watch?v=IAA1XtDOuH8
+  channel: ceicocat
   date_added: 2026-08-26
   tags:
     - entretenimiento
     - filosofia
     - manga
-  review: "Pocos videos me han movido cosas adentro como este video. Me picó esos vértices de disforia y a pensar en qué es el género de manera profunda, así como el trauma que acompaña el encarnar el género con tu cuerpo."
   score: 10
-
-- title: "Why You Confuse Love With Being Wanted"
-  url: "https://www.youtube.com/watch?v=6RznZ17IMXE"
-  channel: "TwiceReincarnated"
+  review: Pocos videos me han movido cosas adentro como este video. Me picó esos vértices de disforia y a pensar en qué es el género de manera profunda, así como el trauma que acompaña el encarnar el género con tu cuerpo.
+- title: Why You Confuse Love With Being Wanted
+  url: https://www.youtube.com/watch?v=6RznZ17IMXE
+  channel: TwiceReincarnated
   date_added: 2026-08-26
   tags:
     - entretenimiento
     - manga
-  review: "Me recordó porqué el personaje de Denji es tan interesante, una gran representación de impulso y represión."
-
-- title: "Degrees of Freedom, Actually Explained - The Geometry of Statistics | Ch. 1 (#SoME4)"
-  url: "https://www.youtube.com/watch?v=VDlnuO96p58"
-  channel: "Sam Levey"
+  score: null
+  review: Me recordó porqué el personaje de Denji es tan interesante, una gran representación de impulso y represión.
+- title: Degrees of Freedom, Actually Explained - The Geometry of Statistics | Ch. 1 (#SoME4)
+  url: https://www.youtube.com/watch?v=VDlnuO96p58
+  channel: Sam Levey
   date_added: 2026-08-27
   tags:
     - econometria
     - matematicas
-  review: "El único material de calidad que conozco que explica qué mrd son los grados de libertad."
   score: 10
-
+  review: El único material de calidad que conozco que explica qué mrd son los grados de libertad.
